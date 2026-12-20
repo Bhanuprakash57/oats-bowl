@@ -3,12 +3,17 @@
 // 1. WhatsApp number (country code + number, no + or spaces)
 const WHATSAPP_NUMBER = "919704496118";
 
-function greeting() {
-  var h = new Date().getHours();
-  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-}
 function waURL(msg) {
-  var text = "Hello Crazy Calories team! 🌿 " + greeting() + "! " + (msg || "I would like to know more about your oats bowls.") + " Thank you! 😊";
+  var text =
+    "Hello Crazy Calories team! 🌿\n" +
+    "I found you on your website and I'd love to order. 😊\n\n" +
+    "Step 1 – My order:\n" + (msg || "I would like to know more about your oats bowls and plans.") + "\n\n" +
+    "Step 2 – My name:\n\n" +
+    "Step 3 – My area in Tirupati:\n\n" +
+    "Step 4 – Full delivery address:\n\n" +
+    "Step 5 – Preferred delivery time:\n(Morning 6:30–10:30 AM / Evening 4:30–7:30 PM)\n\n" +
+    "Step 6 – Start date (for weekly / monthly plans):\n\n" +
+    "Please confirm my order and the total amount. Thank you! 🙏";
   return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 }
 
@@ -94,36 +99,34 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") clos
 // 6. Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// 7. Cursor animation: dot + trailing ring + sparkle trail
+// 7. Floating WhatsApp button appears only after the first page
+(function floatBtn() {
+  var f = document.querySelector(".wa-float"), hero = document.getElementById("home");
+  new IntersectionObserver(function (en) {
+    f.classList.toggle("show", !en[0].isIntersecting);
+  }, { threshold: 0.25 }).observe(hero);
+})();
+
+// 8. Arrow-only cursor animation
 (function cursor() {
   if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  var dot = document.createElement("div"), ring = document.createElement("div");
-  dot.className = "cur-dot"; ring.className = "cur-ring";
-  document.body.appendChild(dot); document.body.appendChild(ring);
-  var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, last = 0;
-  var bits = ["🍃", "🌾", "✨", "🍌"];
-  document.addEventListener("mousemove", function (e) {
-    mx = e.clientX; my = e.clientY;
-    dot.style.left = mx + "px"; dot.style.top = my + "px";
-    var now = Date.now();
-    if (now - last > 70) {
-      last = now;
-      var s = document.createElement("span");
-      s.className = "spark"; s.textContent = bits[Math.floor(Math.random() * bits.length)];
-      s.style.left = mx + "px"; s.style.top = my + "px";
-      s.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");
-      s.style.setProperty("--dy", (20 + Math.random() * 40) + "px");
-      s.style.setProperty("--r", (Math.random() * 360 - 180) + "deg");
-      document.body.appendChild(s);
-      setTimeout(function () { s.remove(); }, 900);
-    }
+  var el = document.createElement("div");
+  el.className = "cur-arrow";
+  el.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M3 2 L3 20 L8 15.5 L11.5 22 L14.5 20.5 L11 14 L18 14 Z" fill="#ffd23f" stroke="#4a1f0c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(el);
+  var mx = -100, my = -100, x = -100, y = -100, rot = 0;
+  document.addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; el.style.opacity = 1; });
+  document.addEventListener("mouseleave", function () { el.style.opacity = 0; });
+  document.addEventListener("mousedown", function () { el.classList.add("down"); });
+  document.addEventListener("mouseup", function () { el.classList.remove("down"); });
+  document.addEventListener("mouseover", function (e) {
+    el.classList.toggle("hover", !!e.target.closest("a,button,.card,.plan"));
   });
   (function loop() {
-    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
-    ring.style.left = rx + "px"; ring.style.top = ry + "px";
+    var dx = mx - x, dy = my - y;
+    x += dx * 0.35; y += dy * 0.35;
+    rot += (Math.max(-25, Math.min(25, dx * 0.6)) - rot) * 0.2;
+    el.style.transform = "translate(" + x + "px," + y + "px) rotate(" + rot + "deg)";
     requestAnimationFrame(loop);
   })();
-  document.addEventListener("mouseover", function (e) {
-    ring.classList.toggle("big", !!e.target.closest("a,button,.card"));
-  });
 })();
