@@ -269,13 +269,28 @@ h1,h2,h3,.title,.brand{font-weight:700}
 .combo-text p{margin-bottom:14px;font-weight:700;color:var(--green-600)}
 @media(max-width:820px){.combo{grid-template-columns:1fr}}
 
-/* cursor animation */
+/* cursor animation: arrow only */
 @media (hover:hover) and (pointer:fine){
   body,a,button{cursor:none}
-  .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
-  .cur-dot{width:10px;height:10px;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
-  .cur-ring{width:40px;height:40px;border:2px solid var(--yellow);transition:width .25s,height .25s,background .25s}
-  .cur-ring.big{width:64px;height:64px;background:rgba(255,210,63,.18)}
-  .spark{position:fixed;pointer-events:none;z-index:9998;font-size:18px;animation:spark .9s ease-out forwards}
-  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.2);opacity:0}}
+  .cur-arrow{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;transform-origin:3px 2px;opacity:0;
+    filter:drop-shadow(0 0 8px rgba(255,210,63,.9)) drop-shadow(0 3px 4px rgba(0,0,0,.4));transition:opacity .2s}
+  .cur-arrow svg{display:block;transition:transform .2s}
+  .cur-arrow.hover svg{transform:scale(1.35)}
+  .cur-arrow.hover path{fill:#7ac143}
+  .cur-arrow.down svg{transform:scale(.8)}
 }
+
+/* v3 additions */
+.hero-card{background:none!important;padding:0!important;border-radius:36px;overflow:hidden;width:min(440px,88vw)}
+.hero-card img{mix-blend-mode:normal!important;border-radius:0!important}
+.details{list-style:none;text-align:left;margin:12px 0 4px;display:grid;gap:6px;font-size:.95rem}
+.details li::before{content:"✔";color:var(--green-600);margin-right:8px;font-weight:800}
+.combo-text .details{margin-bottom:16px}
+.timings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;max-width:760px;margin-inline:auto}
+.time-card{background:var(--cream);border-radius:28px;padding:30px 24px;text-align:center;box-shadow:var(--shadow);transition:.3s}
+.time-card:hover{transform:translateY(-8px)}
+.time-card .ico{font-size:3rem}
+.time-card h3{font-size:1.8rem;color:var(--green-800)}
+.time-card .slot{font-size:1.7rem;font-weight:800;color:var(--brown);margin:8px 0}
+.wa-float{opacity:0;pointer-events:none;transform:scale(.5);transition:.35s}
+.wa-float.show{opacity:1;pointer-events:auto;transform:none}
